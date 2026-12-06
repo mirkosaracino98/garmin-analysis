@@ -1,0 +1,6 @@
+# Pubblica SOLO questi percorsi: in particolare data/ (FIT con GPS) non deve mai essere caricata.
+/*
+!/api
+!/web
+!/site_data
+!/vercel.json

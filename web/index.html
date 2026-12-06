@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analisi Garmin</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
+<script src="stats.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<section id="login" hidden>
+  <form id="login-form" class="card login-card">
+    <h1>📈 Analisi Garmin</h1>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit">Entra</button>
+    <p id="login-err" class="err" hidden></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside id="sidebar">
+    <h1>📈 Analisi Garmin</h1>
+    <div class="seg" role="group" aria-label="Sport">
+      <button data-sport="run" class="on">Corsa</button>
+      <button data-sport="bike">Bici</button>
+    </div>
+    <h3>Tipi di attività</h3>
+    <div id="types"></div>
+    <h3>Periodo</h3>
+    <label>Dal <input type="date" id="d0"></label>
+    <label>Al <input type="date" id="d1"></label>
+    <h3>Minuti stabili minimi: <span id="minsteady-v">10</span></h3>
+    <input type="range" id="minsteady" min="5" max="60" value="10">
+    <label class="chk"><input type="checkbox" id="tempcorr" checked> Correggi per la temperatura</label>
+    <p class="muted small">Il caldo alza la FC a parità di sforzo: la tendenza è stimata al netto della temperatura.</p>
+    <p class="muted small" id="generated"></p>
+    <button id="logout" class="link">Esci</button>
+  </aside>
+  <main>
+    <nav id="tabs"></nav>
+    <div id="content"></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: Aggiorna dati e pubblica
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # ogni giorno alle 04:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Installa dipendenze
+        run: uv sync --frozen
+
+      # Nel repo pubblico i log sono visibili a tutti: gli script stampano solo conteggi.
+      - name: Scarica attività da Garmin e calcola metriche
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+        run: |
+          uv run garmin-sync
+          uv run garmin-export
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pubblica su Vercel: .vercelignore carica solo api/, web/, site_data/ e vercel.json
+      - name: Pubblica su Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx --yes vercel@68.6.0 deploy --prod --yes --token "$VERCEL_TOKEN" > /dev/null
